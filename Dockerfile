@@ -51,3 +51,6 @@ USER node
 COPY --from=build --chown=node:node /zeppelin /zeppelin
 
 WORKDIR /zeppelin
+
+# Run database migrations, then start the bot
+CMD ["sh", "-c", "cd backend && pnpm run migrate-prod && exec pnpm run start-bot-prod"]
